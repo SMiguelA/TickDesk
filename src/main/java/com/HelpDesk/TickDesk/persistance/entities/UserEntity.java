@@ -5,8 +5,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 
 @Entity
@@ -23,18 +21,27 @@ public class UserEntity {
     @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false)
+    private String lastName;
+
     @Column(nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false, length = 255)
     private String password;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Role role;
+    private Role role = Role.CUSTOMER;
 
     @Column(length = 255)
-    private String avatarUrl;
+    private String avatarUrl = "./static/avatar-default.svg";
 
     @Column(nullable = false, columnDefinition = "TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP", updatable = false)
     private OffsetDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate(){
+        if(this.createdAt == null) this.createdAt = OffsetDateTime.now();
+    }
 }

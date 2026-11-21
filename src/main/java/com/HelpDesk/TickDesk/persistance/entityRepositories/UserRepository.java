@@ -4,5 +4,6 @@ import com.HelpDesk.TickDesk.persistance.entities.UserEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<UserEntity, Long> {
-    boolean findFirstByEmail(String email);
+    UserEntity findByUserId(Long userId);
+    UserEntity getByEmail(String email);
 }

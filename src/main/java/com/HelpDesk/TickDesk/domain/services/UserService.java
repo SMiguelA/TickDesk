@@ -1,35 +1,35 @@
 package com.HelpDesk.TickDesk.domain.services;
 
-import com.HelpDesk.TickDesk.persistance.entities.UserEntity;
-import com.HelpDesk.TickDesk.persistance.entityRepositories.UserRepository;
+import com.HelpDesk.TickDesk.domain.dto.UpdateUserDto;
+import com.HelpDesk.TickDesk.domain.dto.UserDto;
+import com.HelpDesk.TickDesk.persistance.ActionsEntitiesRepository.UserEntityRepository;
+import com.HelpDesk.TickDesk.persistance.entityRepositories.upsertStatus.UpsertResult;
+import com.HelpDesk.TickDesk.persistance.entityRepositories.upsertStatus.UpsertStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 public class UserService {
-    private final UserRepository userRepository;
+    private final UserEntityRepository userEntityRepository;
 
-    public UserService(UserRepository userRepository){
-        this.userRepository = userRepository;
+    public UserService(UserEntityRepository userEntityRepository){
+        this.userEntityRepository = userEntityRepository;
     }
 
-    public Page<UserEntity> getUsers(int page, int elements){
+    public Page<UserDto> getUsers(int page, int elements){
         PageRequest pageRequest = PageRequest.of(page, elements);
-        return this.userRepository.findAll(pageRequest);
+        return this.userEntityRepository.getAll(pageRequest);
     }
-    public UserEntity getUserById(Long id){
-        return this.userRepository.findById(id).orElse(null);
+    public UserDto getUserById(Long id){
+        return this.userEntityRepository.getById(id);
     }
 
-    public boolean addUser(UserEntity user) {
-        boolean emailExists = this.userRepository.findFirstByEmail(user.getEmail());
-        if (!emailExists) {
-            this.userRepository.save(user);
-        }
+    public UpsertResult addUser(UserDto user) {
+        return new UpsertResult(this.userEntityRepository.createUser(user), UpsertStatus.CREATED);
+    }
 
-        return !emailExists;
+    public UpsertResult updateUser(UpdateUserDto user, Long id) {
+        return new UpsertResult(this.userEntityRepository.updateUser(user, id), UpsertStatus.UPDATED);
     }
 }

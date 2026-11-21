@@ -1,8 +1,12 @@
 package com.HelpDesk.TickDesk.web.controllers;
 
+import com.HelpDesk.TickDesk.domain.dto.UpdateUserDto;
+import com.HelpDesk.TickDesk.domain.dto.UserDto;
 import com.HelpDesk.TickDesk.domain.services.UserService;
-import com.HelpDesk.TickDesk.persistance.entities.UserEntity;
+import com.HelpDesk.TickDesk.persistance.entityRepositories.upsertStatus.UpsertResult;
+import com.HelpDesk.TickDesk.persistance.entityRepositories.upsertStatus.UpsertStatus;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,18 +20,24 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<UserEntity>> getAllUsers(@RequestParam int page, @RequestParam int elements){
-        return ResponseEntity.ok(this.userService.getUsers(page, elements));
+    public ResponseEntity<Page<UserDto>> getAllUsers(@RequestParam int page){
+        return ResponseEntity.ok(this.userService.getUsers(page, 5));
     }
     @GetMapping("/{id}")
-    public ResponseEntity<UserEntity> getById(@PathVariable Long id){
+    public ResponseEntity<UserDto> getById(@PathVariable Long id){
         return ResponseEntity.ok(this.userService.getUserById(id));
     }
 
     @PostMapping
-    public ResponseEntity<Boolean> addUser(@RequestBody UserEntity user){
-        boolean created = this.userService.addUser(user);
-        if(!created) return ResponseEntity.status(409).body(false);
-        return ResponseEntity.ok(true);
+    public ResponseEntity<UserDto> addUser(@RequestBody UserDto user){
+        UpsertResult result = this.userService.addUser(user);
+        if(result.status() == UpsertStatus.CREATED) return ResponseEntity.status(HttpStatus.CREATED).body(result.entity());
+        return ResponseEntity.ok(result.entity());
+    }
+    @PutMapping
+    public ResponseEntity<UserDto> updateUser(@RequestBody UpdateUserDto user, @RequestParam Long id){
+        UpsertResult result = this.userService.updateUser(user, id);
+        if(result.status() == UpsertStatus.CREATED) return ResponseEntity.status(HttpStatus.CREATED).body(result.entity());
+        return ResponseEntity.ok(result.entity());
     }
 }
