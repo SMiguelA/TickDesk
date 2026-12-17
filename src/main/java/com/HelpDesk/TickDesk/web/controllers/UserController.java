@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/users")
 public class UserController {
@@ -24,7 +26,7 @@ public class UserController {
         return ResponseEntity.ok(this.userService.getUsers(page, 5));
     }
     @GetMapping("/{id}")
-    public ResponseEntity<UserDto> getById(@PathVariable Long id){
+    public ResponseEntity<UserDto> getById(@PathVariable UUID id){
         return ResponseEntity.ok(this.userService.getUserById(id));
     }
 
@@ -35,7 +37,7 @@ public class UserController {
         return ResponseEntity.ok(result.entity());
     }
     @PutMapping
-    public ResponseEntity<UserDto> updateUser(@RequestBody UpdateUserDto user, @RequestParam Long id){
+    public ResponseEntity<UserDto> updateUser(@RequestBody UpdateUserDto user, @RequestParam UUID id){
         UpsertResult result = this.userService.updateUser(user, id);
         if(result.status() == UpsertStatus.CREATED) return ResponseEntity.status(HttpStatus.CREATED).body(result.entity());
         return ResponseEntity.ok(result.entity());

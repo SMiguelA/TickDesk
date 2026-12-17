@@ -9,6 +9,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 public class UserService {
     private final UserEntityRepository userEntityRepository;
@@ -21,7 +23,7 @@ public class UserService {
         PageRequest pageRequest = PageRequest.of(page, elements);
         return this.userEntityRepository.getAll(pageRequest);
     }
-    public UserDto getUserById(Long id){
+    public UserDto getUserById(UUID id){
         return this.userEntityRepository.getById(id);
     }
 
@@ -29,7 +31,7 @@ public class UserService {
         return new UpsertResult(this.userEntityRepository.createUser(user), UpsertStatus.CREATED);
     }
 
-    public UpsertResult updateUser(UpdateUserDto user, Long id) {
+    public UpsertResult updateUser(UpdateUserDto user, UUID id) {
         return new UpsertResult(this.userEntityRepository.updateUser(user, id), UpsertStatus.UPDATED);
     }
 }

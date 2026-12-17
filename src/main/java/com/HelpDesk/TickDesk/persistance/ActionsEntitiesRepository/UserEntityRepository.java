@@ -11,6 +11,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 
 @Repository
 public class UserEntityRepository implements UserActionsRepository {
@@ -29,7 +31,7 @@ public class UserEntityRepository implements UserActionsRepository {
     }
 
     @Override
-    public UserDto getById(Long id) {
+    public UserDto getById(UUID id) {
         return this.userMapper.toDto(this.userRepository.findById(id).orElse(null));
     }
 
@@ -43,7 +45,7 @@ public class UserEntityRepository implements UserActionsRepository {
 
     @Transactional
     @Override
-    public UserDto updateUser(UpdateUserDto updateUserDto, Long id) {
+    public UserDto updateUser(UpdateUserDto updateUserDto, UUID id) {
         UserEntity user = this.userRepository.findById(id).orElse(null);
         if(user == null) throw new RuntimeException("User do not exist");
 

@@ -4,9 +4,10 @@ package com.HelpDesk.TickDesk.domain.dto;
 import com.HelpDesk.TickDesk.persistance.entities.enums.Role;
 
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 public record UserDto(
-        Long userId,
+        UUID userId,
         String name,
         String lastName,
         String email,
