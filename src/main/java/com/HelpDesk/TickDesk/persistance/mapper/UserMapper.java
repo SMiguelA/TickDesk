@@ -1,6 +1,6 @@
 package com.HelpDesk.TickDesk.persistance.mapper;
 
-import com.HelpDesk.TickDesk.domain.dto.UserDto;
+import com.HelpDesk.TickDesk.domain.dto.user.UserDto;
 import com.HelpDesk.TickDesk.persistance.entities.UserEntity;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
@@ -18,6 +18,7 @@ public interface UserMapper {
     @Mapping(source = "role", target = "role")
     @Mapping(source = "avatarUrl", target = "avatarUrl")
     @Mapping(source = "createdAt", target = "createdAt")
+    @Mapping(source = "active", target = "isActive")
 
     UserDto toDto(UserEntity userEntity);
 

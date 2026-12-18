@@ -35,10 +35,13 @@ public class UserEntity {
     @Column(nullable = false)
     private Role role = Role.CUSTOMER;
 
-    @Column(length = 255)
-    private String avatarUrl = "./static/avatar-default.svg";
+    @Column(nullable = false)
+    private boolean isActive = true;
 
-    @Column(nullable = false, columnDefinition = "TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP", updatable = false)
+    @Column(length = 255)
+    private String avatarUrl;
+
+    @Column(nullable = false, columnDefinition = "TIMESTAMPTZ", updatable = false)
     private OffsetDateTime createdAt;
 
     @PrePersist

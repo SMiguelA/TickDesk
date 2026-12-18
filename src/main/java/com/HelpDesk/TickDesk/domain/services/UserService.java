@@ -1,8 +1,10 @@
 package com.HelpDesk.TickDesk.domain.services;
 
-import com.HelpDesk.TickDesk.domain.dto.UpdateUserDto;
-import com.HelpDesk.TickDesk.domain.dto.UserDto;
+import com.HelpDesk.TickDesk.domain.dto.user.UpdateSupUserDto;
+import com.HelpDesk.TickDesk.domain.dto.user.UpdateUserDto;
+import com.HelpDesk.TickDesk.domain.dto.user.UserDto;
 import com.HelpDesk.TickDesk.persistance.ActionsEntitiesRepository.UserEntityRepository;
+import com.HelpDesk.TickDesk.persistance.entities.enums.Role;
 import com.HelpDesk.TickDesk.persistance.entityRepositories.upsertStatus.UpsertResult;
 import com.HelpDesk.TickDesk.persistance.entityRepositories.upsertStatus.UpsertStatus;
 import org.springframework.data.domain.Page;
@@ -19,9 +21,9 @@ public class UserService {
         this.userEntityRepository = userEntityRepository;
     }
 
-    public Page<UserDto> getUsers(int page, int elements){
+    public Page<UserDto> getUsers(Role role, Boolean isActive, int page, int elements){
         PageRequest pageRequest = PageRequest.of(page, elements);
-        return this.userEntityRepository.getAll(pageRequest);
+        return this.userEntityRepository.getAll(role, isActive, pageRequest);
     }
     public UserDto getUserById(UUID id){
         return this.userEntityRepository.getById(id);
@@ -33,5 +35,9 @@ public class UserService {
 
     public UpsertResult updateUser(UpdateUserDto user, UUID id) {
         return new UpsertResult(this.userEntityRepository.updateUser(user, id), UpsertStatus.UPDATED);
+    }
+
+    public UserDto changeRolStatus(UUID id, UpdateSupUserDto updateSupUserDto){
+        return this.userEntityRepository.changeRolStatus(id, updateSupUserDto);
     }
 }

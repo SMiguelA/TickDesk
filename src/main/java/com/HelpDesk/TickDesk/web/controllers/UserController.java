@@ -1,8 +1,10 @@
 package com.HelpDesk.TickDesk.web.controllers;
 
-import com.HelpDesk.TickDesk.domain.dto.UpdateUserDto;
-import com.HelpDesk.TickDesk.domain.dto.UserDto;
+import com.HelpDesk.TickDesk.domain.dto.user.UpdateSupUserDto;
+import com.HelpDesk.TickDesk.domain.dto.user.UpdateUserDto;
+import com.HelpDesk.TickDesk.domain.dto.user.UserDto;
 import com.HelpDesk.TickDesk.domain.services.UserService;
+import com.HelpDesk.TickDesk.persistance.entities.enums.Role;
 import com.HelpDesk.TickDesk.persistance.entityRepositories.upsertStatus.UpsertResult;
 import com.HelpDesk.TickDesk.persistance.entityRepositories.upsertStatus.UpsertStatus;
 import org.springframework.data.domain.Page;
@@ -22,8 +24,8 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<UserDto>> getAllUsers(@RequestParam int page){
-        return ResponseEntity.ok(this.userService.getUsers(page, 5));
+    public ResponseEntity<Page<UserDto>> getAllUsers(@RequestParam int page, @RequestParam(required = false) Role role, @RequestParam(required = false) Boolean active){
+        return ResponseEntity.ok(this.userService.getUsers(role, active, page, 10));
     }
     @GetMapping("/{id}")
     public ResponseEntity<UserDto> getById(@PathVariable UUID id){
@@ -41,5 +43,9 @@ public class UserController {
         UpsertResult result = this.userService.updateUser(user, id);
         if(result.status() == UpsertStatus.CREATED) return ResponseEntity.status(HttpStatus.CREATED).body(result.entity());
         return ResponseEntity.ok(result.entity());
+    }
+    @PatchMapping("/{id}")
+    public ResponseEntity<UserDto> changeRolStatus(@PathVariable UUID id, @RequestBody UpdateSupUserDto updateSupUserDto){
+        return ResponseEntity.ok(this.userService.changeRolStatus(id, updateSupUserDto));
     }
 }

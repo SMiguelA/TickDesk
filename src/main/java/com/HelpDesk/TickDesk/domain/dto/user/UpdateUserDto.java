@@ -1,4 +1,4 @@
-package com.HelpDesk.TickDesk.domain.dto;
+package com.HelpDesk.TickDesk.domain.dto.user;
 
 public record UpdateUserDto(
         String name,

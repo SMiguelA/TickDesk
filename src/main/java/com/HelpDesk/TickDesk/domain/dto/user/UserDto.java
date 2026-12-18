@@ -1,4 +1,4 @@
-package com.HelpDesk.TickDesk.domain.dto;
+package com.HelpDesk.TickDesk.domain.dto.user;
 
 
 import com.HelpDesk.TickDesk.persistance.entities.enums.Role;
@@ -14,6 +14,7 @@ public record UserDto(
         String password,
         Role role,
         String avatarUrl,
-        OffsetDateTime createdAt
+        OffsetDateTime createdAt,
+        Boolean isActive
 ){
 }
