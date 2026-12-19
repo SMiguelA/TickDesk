@@ -1,6 +1,6 @@
 package com.HelpDesk.TickDesk.persistance.entities.utils;
 
-import com.HelpDesk.TickDesk.persistance.entities.UserEntity;
+import com.HelpDesk.TickDesk.persistance.entities.user.UserEntity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AccessLevel;

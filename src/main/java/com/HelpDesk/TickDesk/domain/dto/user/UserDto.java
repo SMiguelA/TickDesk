@@ -16,5 +16,5 @@ public record UserDto(
         String avatarUrl,
         OffsetDateTime createdAt,
         Boolean isActive
-){
+)  implements GeneralUsers {
 }

@@ -1,4 +1,4 @@
-package com.HelpDesk.TickDesk.persistance.entities;
+package com.HelpDesk.TickDesk.persistance.entities.user;
 
 import com.HelpDesk.TickDesk.persistance.entities.enums.Role;
 import jakarta.persistence.*;

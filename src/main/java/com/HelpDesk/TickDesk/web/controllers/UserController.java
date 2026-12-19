@@ -1,5 +1,6 @@
 package com.HelpDesk.TickDesk.web.controllers;
 
+import com.HelpDesk.TickDesk.domain.dto.user.AgentUserDto;
 import com.HelpDesk.TickDesk.domain.dto.user.UpdateSupUserDto;
 import com.HelpDesk.TickDesk.domain.dto.user.UpdateUserDto;
 import com.HelpDesk.TickDesk.domain.dto.user.UserDto;
@@ -31,10 +32,14 @@ public class UserController {
     public ResponseEntity<UserDto> getById(@PathVariable UUID id){
         return ResponseEntity.ok(this.userService.getUserById(id));
     }
+    @GetMapping("/{id}/{agent}")
+    public ResponseEntity<AgentUserDto> getById(@PathVariable UUID id, @PathVariable String agent){
+        return ResponseEntity.ok(this.userService.getUserById(id, agent));
+    }
 
     @PostMapping
-    public ResponseEntity<UserDto> addUser(@RequestBody UserDto user){
-        UpsertResult result = this.userService.addUser(user);
+    public ResponseEntity<UserDto> addUser(@RequestBody UserDto userDto){
+        UpsertResult result = this.userService.addUser(userDto);
         if(result.status() == UpsertStatus.CREATED) return ResponseEntity.status(HttpStatus.CREATED).body(result.entity());
         return ResponseEntity.ok(result.entity());
     }

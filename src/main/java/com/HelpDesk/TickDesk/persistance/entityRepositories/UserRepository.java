@@ -1,6 +1,6 @@
 package com.HelpDesk.TickDesk.persistance.entityRepositories;
 
-import com.HelpDesk.TickDesk.persistance.entities.UserEntity;
+import com.HelpDesk.TickDesk.persistance.entities.user.UserEntity;
 import com.HelpDesk.TickDesk.persistance.entities.enums.Role;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

@@ -1,5 +1,6 @@
 package com.HelpDesk.TickDesk.domain.services;
 
+import com.HelpDesk.TickDesk.domain.dto.user.AgentUserDto;
 import com.HelpDesk.TickDesk.domain.dto.user.UpdateSupUserDto;
 import com.HelpDesk.TickDesk.domain.dto.user.UpdateUserDto;
 import com.HelpDesk.TickDesk.domain.dto.user.UserDto;
@@ -25,12 +26,16 @@ public class UserService {
         PageRequest pageRequest = PageRequest.of(page, elements);
         return this.userEntityRepository.getAll(role, isActive, pageRequest);
     }
+
     public UserDto getUserById(UUID id){
         return this.userEntityRepository.getById(id);
     }
+    public AgentUserDto getUserById(UUID id, String flag){
+        return this.userEntityRepository.getById(id, flag);
+    }
 
-    public UpsertResult addUser(UserDto user) {
-        return new UpsertResult(this.userEntityRepository.createUser(user), UpsertStatus.CREATED);
+    public UpsertResult addUser(UserDto userDto) {
+        return new UpsertResult(this.userEntityRepository.createUser(userDto), UpsertStatus.CREATED);
     }
 
     public UpsertResult updateUser(UpdateUserDto user, UUID id) {

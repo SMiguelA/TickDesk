@@ -2,6 +2,8 @@ package com.HelpDesk.TickDesk.persistance.entities;
 
 import com.HelpDesk.TickDesk.persistance.entities.enums.Priority;
 import com.HelpDesk.TickDesk.persistance.entities.enums.Status;
+import com.HelpDesk.TickDesk.persistance.entities.user.AgentUserEntity;
+import com.HelpDesk.TickDesk.persistance.entities.user.UserEntity;
 import com.HelpDesk.TickDesk.persistance.entities.utils.CategoryEntity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
@@ -70,7 +72,7 @@ public class TicketEntity {
     @Setter(AccessLevel.NONE)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "agent_id", referencedColumnName = "user_id", insertable = false, updatable = false)
-    private UserEntity agent;
+    private AgentUserEntity agent;
 
 
     @OneToMany(mappedBy = "ticket", cascade = CascadeType.ALL, orphanRemoval = true)

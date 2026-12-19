@@ -1,5 +1,6 @@
 package com.HelpDesk.TickDesk.persistance.entities;
 
+import com.HelpDesk.TickDesk.persistance.entities.user.UserEntity;
 import com.HelpDesk.TickDesk.persistance.entities.utils.Attachment;
 import jakarta.persistence.*;
 import lombok.Getter;

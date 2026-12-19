@@ -13,7 +13,7 @@ import java.util.UUID;
 public interface UserActionsRepository {
     Page<UserDto> getAll(Role role, Boolean isActive, PageRequest pageRequest);
     UserDto getById(UUID id);
-    UserDto createUser(UserDto user);
+    UserDto createUser(UserDto userDto);
     UserDto updateUser(UpdateUserDto user, UUID id);
     UserDto changeRolStatus(UUID id, UpdateSupUserDto updateUserSupDto);
 }
